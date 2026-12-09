@@ -24,6 +24,30 @@
           "value": "本题检验非对角元素模的最大值具有唯一极小对偶时，该对偶是否由框架算子的逆确定。答案判定这种极小化能否唯一选出典范对偶以外的对偶框架。"
         }
       },
+      "review": {
+        "boundary_cases": "For k≤1 the empty supremum is zero as declared in the manuscript. Under n≤k, either n=0 or n=k=1, and the dual is unique and canonical. The witness has n=1 and k=3.",
+        "correspondence": {
+          "conclusion": "The minimizing family G equals the canonical dual given by the inverse frame operator.",
+          "correspondence": "The freeze uses indexed finite Euclidean families, one of the two adjoint dual identities, and two comparisons that express unique minimization. The positive frame bounds make the inverse in the conclusion an inverse on the whole space.",
+          "definitions": "Definition 1 supplies frame bounds, Definition 3 supplies dual reconstruction, and §4 and Eq. (14) supply the off-diagonal minimax objective.",
+          "hypotheses": "The frame has k ≥ n over ℝ or ℂ. G is a dual, attains the global minimum, and is the sole dual to do so.",
+          "reviewer": "site-review-5H8VevDj4-aav-w9kDV1dWMXTjWToMRzuYVd2kGHzis",
+          "scope": "This is the single implication in Conjecture 42. The neighboring targets concern a Welch-type lower bound, a co-equidistribution equivalence and a weighted classification.",
+          "source_statement": "arXiv:2205.05613v3 §4.2, Conjecture 42, p. 17. Every exclusive Grassmannian dual of a finite frame is conjectured to be canonical."
+        },
+        "dependencies": "The frozen Lean target uses Mathlib Analysis.InnerProductSpace.PiL2. The adapter uses the pinned TrureTuring CrossFrameExclusiveDualRefutation.result and the real inner product symmetry.",
+        "domains": "Finite-dimensional real or complex Hilbert spaces represented by EuclideanSpace over Fin n, with k indexed vectors and n ≤ k.",
+        "evidence": {
+          "audit_sha256": "7489f12021872e2b6419e39e10b94ae9998bcb94b43159cbed795b388a68d0e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "920989e8129d0332fbab9c7ad01e5113299f50c961729d9ba8dcb9e8788d8c71"
+        },
+        "nonvacuity": "Example 32 meets the hypotheses with a canonical dual. The real frame (3,2,1) meets them with G=(1/5,2/15,2/15), different from the canonical dual.",
+        "preparer": "site-publication-80af727eeb57aa9f4c0a4542b81a295f0c120e03",
+        "reviewer": "site-review-5H8VevDj4-aav-w9kDV1dWMXTjWToMRzuYVd2kGHzis",
+        "source_sha256": "d68c49ebd9aec705059385f09717479dd9a4901600fd0b9a57663203cf9da211",
+        "target_digest": "b7808fb1c70596222f3c3257e5102e1040113f6c30b1a14dc56593196f43db47"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -35,7 +59,7 @@
         "revision": "80af727eeb57aa9f4c0a4542b81a295f0c120e03",
         "sha256": "d68c49ebd9aec705059385f09717479dd9a4901600fd0b9a57663203cf9da211"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7808fb1c70596222f3c3257e5102e1040113f6c30b1a14dc56593196f43db47"
     }
   }
