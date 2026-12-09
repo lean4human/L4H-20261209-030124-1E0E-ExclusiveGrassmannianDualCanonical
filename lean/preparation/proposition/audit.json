@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-dimensional inequalities are automatic and the indexed family is uniquely determined there.",
+      "clause": "frame-domain",
+      "conclusion": "The family is a frame in the sense of Definition 1.",
+      "definitions": "EuclideanSpace over Fin n gives the coordinates in an orthonormal basis. Both inequalities involve the squared norm of the coefficient vector.",
+      "dependencies": "Mathlib Analysis.InnerProductSpace.PiL2 provides the Euclidean space and scalar inner product.",
+      "hypotheses": "The enclosing implication requires k ≥ n and real bounds 0 < A ≤ B. Real B is finite.",
+      "nonvacuity": "The real frame (3,2,1) has frame energy 14 times the squared norm of x and bounds A=B=14.",
+      "quantifiers": "For each real or complex dimension n, length k and indexed family F, one pair of real bounds works for every x.",
+      "scope_and_credit": "Aceska and Kaczanowski, §2, Definition 1, p. 3. The definition includes R and C and permits non-unit vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k=n the synthesis matrices are square. Reconstruction makes them invertible, and the dual is uniquely determined.",
+      "clause": "dual-reconstruction",
+      "conclusion": "Taking adjoints gives T_H T_F* = I. Thus T_H is surjective and H spans, which makes H a frame in finite dimension.",
+      "definitions": "Lean uses inner 𝕜 (H i) x because its inner product is linear in the second variable. With synthesis operators T_F and T_H this gives T_F T_H* = I.",
+      "dependencies": "Finite sums, the Euclidean inner product and the finite-dimensional spanning characterization of frames.",
+      "hypotheses": "F and H have the same indexed length in the same space, and F is a frame in the enclosing claim.",
+      "nonvacuity": "In the real witness, 3(1/5)+2(2/15)+2/15=1 gives reconstruction.",
+      "quantifiers": "The reconstruction identity holds for every x and applies both to G and to all competitors H.",
+      "scope_and_credit": "Definition 3, p. 3, gives the two adjoint reconstruction identities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript declares the zero convention for k≤1. Every available dual is unique in this range under the frame hypotheses.",
+      "clause": "off-diagonal-coherence",
+      "conclusion": "For a nonempty off-diagonal set, the result equals the largest magnitude of the selected entries.",
+      "definitions": "crossFrameGram uses inner 𝕜 (H j) (F i), with row F and column H. Its scalar norm is the paper’s magnitude. The finite supremum is taken in NNReal and then coerced to ℝ.",
+      "dependencies": "The filtered Finset of Fin k × Fin k, scalar nnnorm and Finset.sup.",
+      "hypotheses": "The two families have the same length k and the same scalar field.",
+      "nonvacuity": "The witness has six off-diagonal entries, and its largest magnitude is 2/5.",
+      "quantifiers": "The comparison ranges over every ordered pair i,j in Fin k with i ≠ j.",
+      "scope_and_credit": "The matrix convention appears after Eq. (1), p. 2. Section 4, p. 12, defines the off-diagonal objective used in Eq. (14).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie between distinct duals fails the uniqueness hypothesis, as in Example 31.",
+      "clause": "unique-minimum",
+      "conclusion": "Together the inequalities give exactly one minimizing indexed dual. Function equality is equality of the dual at every index.",
+      "definitions": "The first comparison asserts a global minimum attained by G. The second identifies G with every competitor at or below that value.",
+      "dependencies": "The clause uses the frame, reconstruction and coherence definitions in the frozen target.",
+      "hypotheses": "The explicit reconstruction assumption ensures G is among the competing duals.",
+      "nonvacuity": "For F=(3,2,1) every dual obeys the coordinate bounds from the off-diagonal entries. Reconstruction forces equality in all three coordinate bounds when the coherence is 2/5.",
+      "quantifiers": "For every F and G in each scalar field, both comparisons quantify over every H of the same indexed length reconstructing F.",
+      "scope_and_credit": "Definition 34 and Eq. (14), p. 13, give minimization. The discussion on pp. 14 and 17 identifies exclusivity with sole attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse is unique for square basis frames and on the zero-dimensional space.",
+      "clause": "canonical-conclusion",
+      "conclusion": "The inverse function used in Lean is the genuine inverse of S_F on the frame domain.",
+      "definitions": "crossFrameOperator is x ↦ Σ_i ⟨x,f_i⟩ f_i in the paper’s convention. The canonical dual applies Function.invFun of that operator to each f_i.",
+      "dependencies": "The preceding crossFrameOperator and Mathlib Function.invFun.",
+      "hypotheses": "The frame energy lower bound implies injectivity of S_F by positivity. A linear endomorphism on a finite-dimensional space is then surjective.",
+      "nonvacuity": "The witness has S_F=14I, canonical first entry 3/14 and minimizing first entry 1/5.",
+      "quantifiers": "For every frame F satisfying the preceding hypotheses, the conclusion is equality of G and the inverse-operator family at every index.",
+      "scope_and_credit": "Canonical dual in §2, p. 3, and the implication in §4.2, Conjecture 42, p. 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real and complex interpretations agree on coefficient magnitudes for real inputs. The stated counterexample uses real duals in the real branch.",
+      "clause": "real-and-complex",
+      "conclusion": "The original assertion is universal over the two fields. A real counterexample yields its negation.",
+      "definitions": "wishpool_target_prop is the conjunction of the RCLike construction instantiated at ℝ and ℂ.",
+      "dependencies": "Mathlib ℝ, ℂ, RCLike and PiL2.",
+      "hypotheses": "Each conjunct uses its own frame, reconstruction and uniqueness hypotheses.",
+      "nonvacuity": "The paper’s real Examples 31 and 32 illustrate the two behaviors of attainment. The real three-vector witness refutes the general implication.",
+      "quantifiers": "The same universal implication is asserted for all dimensions and families in each of the two scalar fields.",
+      "scope_and_credit": "Aceska and Kaczanowski explicitly allow both scalar fields at the start of §2, p. 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "920989e8129d0332fbab9c7ad01e5113299f50c961729d9ba8dcb9e8788d8c71",
+  "repository": "lean4human/L4H-20261209-030124-1E0E-ExclusiveGrassmannianDualCanonical",
+  "reviewer_operation": "site-review-5H8VevDj4-aav-w9kDV1dWMXTjWToMRzuYVd2kGHzis",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The published statement, manuscript and Lean express all premises and the conclusion of the implication on p. 17, with frame and dual conventions from pp. 3–4 and off-diagonal uniqueness from pp. 12–14 and 17. The positive lower frame bound ensures that the represented inverse is defined. The proof concerns the full universal assertion because its real conjunct is refuted over the permitted real domain.",
+  "source_digest": "d68c49ebd9aec705059385f09717479dd9a4901600fd0b9a57663203cf9da211",
+  "target_id": "proposition"
+}

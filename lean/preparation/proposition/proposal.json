@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The family has $k\\ge n$ and frame bounds $0<A\\le B<\\infty$ with $A\\|x\\|^2\\le\\sum_i|\\langle x,f_i\\rangle|^2\\le B\\|x\\|^2$ for all $x$.",
+      "id": "frame-domain",
+      "lean_fragment": "def crossFrameIsFrame {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F : Fin k → EuclideanSpace 𝕜 (Fin n)) : Prop :=\n  ∃ A B : ℝ, 0 < A ∧ A ≤ B ∧ ∀ x : EuclideanSpace 𝕜 (Fin n),\n    A * ‖x‖ ^ 2 ≤ ∑ i, ‖inner 𝕜 (F i) x‖ ^ 2 ∧\n      (∑ i, ‖inner 𝕜 (F i) x‖ ^ 2) ≤ B * ‖x‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A dual reconstructs every $x$ by $\\sum_i\\langle x,h_i\\rangle f_i=x$, whose adjoint gives the other reconstruction formula.",
+      "id": "dual-reconstruction",
+      "lean_fragment": "def crossFrameIsDual {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F G : Fin k → EuclideanSpace 𝕜 (Fin n)) : Prop :=\n  ∀ x : EuclideanSpace 𝕜 (Fin n), ∑ i, inner 𝕜 (G i) x • F i = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cross-Gramian has row $i$, column $j$ entry $\\langle f_i,h_j\\rangle$. The off-diagonal maximum is taken to be zero when the index set is empty.",
+      "id": "off-diagonal-coherence",
+      "lean_fragment": "noncomputable def crossFrameCoherence {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F G : Fin k → EuclideanSpace 𝕜 (Fin n)) : ℝ :=\n  ((((Finset.univ : Finset (Fin k × Fin k)).filter (fun p => p.1 ≠ p.2)).sup\n    (fun p => ‖crossFrameGram F G p.1 p.2‖₊) : NNReal) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite frame $F=(f_i)_{i=1}^k$ in $\\mathbb{R}^n$ or $\\mathbb{C}^n$, suppose that one dual $G=(g_i)_{i=1}^k$ uniquely minimizes $\\mu(F,H)=\\max_{i\\ne j}|\\langle f_i,h_j\\rangle|$ over all dual frames $H=(h_i)_{i=1}^k$ of $F$.",
+      "id": "unique-minimum",
+      "lean_fragment": "def exclusiveGrassmannianDualCanonical (𝕜 : Type) [RCLike 𝕜] : Prop :=\n  ∀ n k (F G : Fin k → EuclideanSpace 𝕜 (Fin n)), n ≤ k →\n    crossFrameIsFrame F → crossFrameIsDual F G →\n    (∀ H, crossFrameIsDual F H → crossFrameCoherence F G ≤ crossFrameCoherence F H) →\n    (∀ H, crossFrameIsDual F H → crossFrameCoherence F H ≤ crossFrameCoherence F G → H = G) →\n    G = crossFrameCanonicalDual F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $G$ be the canonical dual $(S_F^{-1}f_i)_{i=1}^k$? The Lean target is the assertion that it must.",
+      "id": "canonical-conclusion",
+      "lean_fragment": "noncomputable def crossFrameCanonicalDual {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F : Fin k → EuclideanSpace 𝕜 (Fin n)) (i : Fin k) : EuclideanSpace 𝕜 (Fin n) :=\n  Function.invFun (crossFrameOperator F) (F i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in $\\mathbb{R}^n$ or $\\mathbb{C}^n$",
+      "id": "real-and-complex",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  exclusiveGrassmannianDualCanonical ℝ ∧ exclusiveGrassmannianDualCanonical ℂ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80af727eeb57aa9f4c0a4542b81a295f0c120e03",
+  "reading": {
+    "en": {
+      "contribution": "An exact real one-dimensional frame has a unique minimizing dual of coherence 2/5. Its canonical dual has coherence 3/7. The pinned TrureTuring theorem refutes the real conjunct of the frozen statement.",
+      "credit": "Roza Aceska and McKenna Kaczanowski posed this in Cross-Frame Potential in 2022, first as Conjecture 1 in arXiv v1 and as Conjecture 42 in v3. TrureTuring contributors supplied the checked refutation.",
+      "motivation": "The authors ask whether uniqueness in minimizing off-diagonal cross-Gramian magnitude forces the canonical dual.",
+      "statement": "For a finite frame $F=(f_i)_{i=1}^k$ in $\\mathbb{R}^n$ or $\\mathbb{C}^n$, suppose that one dual $G=(g_i)_{i=1}^k$ uniquely minimizes $\\mu(F,H)=\\max_{i\\ne j}|\\langle f_i,h_j\\rangle|$ over all dual frames $H=(h_i)_{i=1}^k$ of $F$. Must $G$ be the canonical dual $(S_F^{-1}f_i)_{i=1}^k$? The Lean target is the assertion that it must.",
+      "title": "Aceska and Kaczanowski’s Conjecture 42 on Exclusive Grassmannian Duals"
+    },
+    "zh": {
+      "contribution": "实一维三向量框架的唯一最优对偶相干度为 2/5，典范对偶相干度为 3/7。固定 TrureTuring 声明给出冻结题面实数分支的否证。",
+      "credit": "Roza Aceska 与 McKenna Kaczanowski 于 2022 年在《Cross-Frame Potential》中提出此问，arXiv v1 编为猜想 1，v3 编为猜想 42。TrureTuring 贡献者给出形式化否证。",
+      "motivation": "作者询问唯一最小化交叉 Gram 矩阵非对角最大模的对偶是否必为典范对偶。",
+      "statement": "设 $F=(f_i)_{i=1}^k$ 是 $\\mathbb{R}^n$ 或 $\\mathbb{C}^n$ 中的有限框架，且对偶框架 $G=(g_i)_{i=1}^k$ 在 $F$ 的所有对偶框架 $H=(h_i)_{i=1}^k$ 中唯一地最小化 $\\mu(F,H)=\\max_{i\\ne j}|\\langle f_i,h_j\\rangle|$。$G$ 是否一定是典范对偶 $(S_F^{-1}f_i)_{i=1}^k$？Lean 目标固定其肯定断言。",
+      "title": "Aceska 与 Kaczanowski 猜想 42：唯一的 Grassmannian 对偶是否典范"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-030124-1E0E-ExclusiveGrassmannianDualCanonical",
+  "review_scope": {
+    "boundary_cases": "For k≤1 the empty supremum is zero as declared in the manuscript. Under n≤k, either n=0 or n=k=1, and the dual is unique and canonical. The witness has n=1 and k=3.",
+    "correspondence": {
+      "conclusion": "The minimizing family G equals the canonical dual given by the inverse frame operator.",
+      "correspondence": "The freeze uses indexed finite Euclidean families, one of the two adjoint dual identities, and two comparisons that express unique minimization. The positive frame bounds make the inverse in the conclusion an inverse on the whole space.",
+      "definitions": "Definition 1 supplies frame bounds, Definition 3 supplies dual reconstruction, and §4 and Eq. (14) supply the off-diagonal minimax objective.",
+      "hypotheses": "The frame has k ≥ n over ℝ or ℂ. G is a dual, attains the global minimum, and is the sole dual to do so.",
+      "reviewer": "site-review-5H8VevDj4-aav-w9kDV1dWMXTjWToMRzuYVd2kGHzis",
+      "scope": "This is the single implication in Conjecture 42. The neighboring targets concern a Welch-type lower bound, a co-equidistribution equivalence and a weighted classification.",
+      "source_statement": "arXiv:2205.05613v3 §4.2, Conjecture 42, p. 17. Every exclusive Grassmannian dual of a finite frame is conjectured to be canonical."
+    },
+    "dependencies": "The frozen Lean target uses Mathlib Analysis.InnerProductSpace.PiL2. The adapter uses the pinned TrureTuring CrossFrameExclusiveDualRefutation.result and the real inner product symmetry.",
+    "domains": "Finite-dimensional real or complex Hilbert spaces represented by EuclideanSpace over Fin n, with k indexed vectors and n ≤ k.",
+    "nonvacuity": "Example 32 meets the hypotheses with a canonical dual. The real frame (3,2,1) meets them with G=(1/5,2/15,2/15), different from the canonical dual.",
+    "preparer": "site-publication-80af727eeb57aa9f4c0a4542b81a295f0c120e03",
+    "reviewer": "site-review-5H8VevDj4-aav-w9kDV1dWMXTjWToMRzuYVd2kGHzis",
+    "source_sha256": "d68c49ebd9aec705059385f09717479dd9a4901600fd0b9a57663203cf9da211",
+    "target_digest": "b7808fb1c70596222f3c3257e5102e1040113f6c30b1a14dc56593196f43db47"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKenna Kaczanowski"
+    ],
+    "locator": "arXiv:2205.05613v3, §4.2, Conjecture 42, p. 17. See Definition 34 and Eq. (14), p. 13, and the discussion of exclusivity on pp. 14 and 17.",
+    "path": "README.md",
+    "prior_credit": "Roza Aceska and McKenna Kaczanowski posed Conjecture 42 in Cross-Frame Potential. TrureTuring contributors supplied the formal refutation by a real one-dimensional three-vector frame, registered as CrossFrameExclusiveDualRefutation.result.",
+    "revision": "80af727eeb57aa9f4c0a4542b81a295f0c120e03",
+    "sha256": "d68c49ebd9aec705059385f09717479dd9a4901600fd0b9a57663203cf9da211"
+  },
+  "source_digest": "d68c49ebd9aec705059385f09717479dd9a4901600fd0b9a57663203cf9da211",
+  "sources": {
+    "README.md": {
+      "sha256": "d68c49ebd9aec705059385f09717479dd9a4901600fd0b9a57663203cf9da211"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen scoped BigOperators\n\ndef crossFrameIsFrame {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F : Fin k → EuclideanSpace 𝕜 (Fin n)) : Prop :=\n  ∃ A B : ℝ, 0 < A ∧ A ≤ B ∧ ∀ x : EuclideanSpace 𝕜 (Fin n),\n    A * ‖x‖ ^ 2 ≤ ∑ i, ‖inner 𝕜 (F i) x‖ ^ 2 ∧\n      (∑ i, ‖inner 𝕜 (F i) x‖ ^ 2) ≤ B * ‖x‖ ^ 2\n\n/-- One reconstruction identity implies its adjoint and the spanning property. -/\ndef crossFrameIsDual {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F G : Fin k → EuclideanSpace 𝕜 (Fin n)) : Prop :=\n  ∀ x : EuclideanSpace 𝕜 (Fin n), ∑ i, inner 𝕜 (G i) x • F i = x\n\n/-- Row i and column j use the paper's left-linear pairing of F i with G j.\nLean's inner product is linear in the second argument. -/\nnoncomputable def crossFrameGram {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F G : Fin k → EuclideanSpace 𝕜 (Fin n)) (i j : Fin k) : 𝕜 :=\n  inner 𝕜 (G j) (F i)\n\n/-- The largest off-diagonal magnitude. The empty supremum is zero. -/\nnoncomputable def crossFrameCoherence {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F G : Fin k → EuclideanSpace 𝕜 (Fin n)) : ℝ :=\n  ((((Finset.univ : Finset (Fin k × Fin k)).filter (fun p => p.1 ≠ p.2)).sup\n    (fun p => ‖crossFrameGram F G p.1 p.2‖₊) : NNReal) : ℝ)\n\nnoncomputable def crossFrameOperator {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F : Fin k → EuclideanSpace 𝕜 (Fin n))\n    (x : EuclideanSpace 𝕜 (Fin n)) : EuclideanSpace 𝕜 (Fin n) :=\n  ∑ i, inner 𝕜 (F i) x • F i\n\nnoncomputable def crossFrameCanonicalDual {𝕜 : Type} [RCLike 𝕜] {n k : ℕ}\n    (F : Fin k → EuclideanSpace 𝕜 (Fin n)) (i : Fin k) : EuclideanSpace 𝕜 (Fin n) :=\n  Function.invFun (crossFrameOperator F) (F i)\n\ndef exclusiveGrassmannianDualCanonical (𝕜 : Type) [RCLike 𝕜] : Prop :=\n  ∀ n k (F G : Fin k → EuclideanSpace 𝕜 (Fin n)), n ≤ k →\n    crossFrameIsFrame F → crossFrameIsDual F G →\n    (∀ H, crossFrameIsDual F H → crossFrameCoherence F G ≤ crossFrameCoherence F H) →\n    (∀ H, crossFrameIsDual F H → crossFrameCoherence F H ≤ crossFrameCoherence F G → H = G) →\n    G = crossFrameCanonicalDual F\n\n/-- Aceska and Kaczanowski, Cross-Frame Potential, Conjecture 42. -/\ndef wishpool_target_prop : Prop :=\n  exclusiveGrassmannianDualCanonical ℝ ∧ exclusiveGrassmannianDualCanonical ℂ\n",
+    "state": "preparing",
+    "target_digest": "b7808fb1c70596222f3c3257e5102e1040113f6c30b1a14dc56593196f43db47"
+  },
+  "target_id": "proposition"
+}
