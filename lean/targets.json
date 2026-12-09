@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-030124-1E0E-ExclusiveGrassmannianDualCanonical",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite frame $F=(f_i)_{i=1}^k$ in $\\mathbb{R}^n$ or $\\mathbb{C}^n$, suppose that one dual $G=(g_i)_{i=1}^k$ uniquely minimizes $\\mu(F,H)=\\max_{i\\ne j}|\\langle f_i,h_j\\rangle|$ over all dual frames $H=(h_i)_{i=1}^k$ of $F$. Must $G$ be the canonical dual $(S_F^{-1}f_i)_{i=1}^k$? The Lean target is the assertion that it must.",
+          "title": "Aceska and Kaczanowski’s Conjecture 42 on Exclusive Grassmannian Duals",
+          "value": "The conjecture asks whether uniqueness for an off-diagonal minimax objective forces the inverse-frame-operator prescription. The answer determines whether solving that minimax problem can select a noncanonical dual even when the minimizer is unique."
+        },
+        "zh": {
+          "statement": "设 $F=(f_i)_{i=1}^k$ 是 $\\mathbb{R}^n$ 或 $\\mathbb{C}^n$ 中的有限框架，且对偶框架 $G=(g_i)_{i=1}^k$ 在 $F$ 的所有对偶框架 $H=(h_i)_{i=1}^k$ 中唯一地最小化 $\\mu(F,H)=\\max_{i\\ne j}|\\langle f_i,h_j\\rangle|$。$G$ 是否一定是典范对偶 $(S_F^{-1}f_i)_{i=1}^k$？Lean 目标固定其肯定断言。",
+          "title": "Aceska 与 Kaczanowski 猜想 42：唯一的 Grassmannian 对偶是否典范",
+          "value": "本题检验非对角元素模的最大值具有唯一极小对偶时，该对偶是否由框架算子的逆确定。答案判定这种极小化能否唯一选出典范对偶以外的对偶框架。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKenna Kaczanowski"
+        ],
+        "locator": "arXiv:2205.05613v3, §4.2, Conjecture 42, p. 17. See Definition 34 and Eq. (14), p. 13, and the discussion of exclusivity on pp. 14 and 17.",
+        "path": "README.md",
+        "prior_credit": "Roza Aceska and McKenna Kaczanowski posed Conjecture 42 in Cross-Frame Potential. TrureTuring contributors supplied the formal refutation by a real one-dimensional three-vector frame, registered as CrossFrameExclusiveDualRefutation.result.",
+        "revision": "80af727eeb57aa9f4c0a4542b81a295f0c120e03",
+        "sha256": "d68c49ebd9aec705059385f09717479dd9a4901600fd0b9a57663203cf9da211"
+      },
+      "state": "preparing",
+      "target_digest": "b7808fb1c70596222f3c3257e5102e1040113f6c30b1a14dc56593196f43db47"
+    }
+  }
 }
